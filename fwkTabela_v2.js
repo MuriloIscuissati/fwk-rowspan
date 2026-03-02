@@ -22,20 +22,15 @@ for(let i=0;i<tabela.length;i++){
     novaTabela.style.setProperty('--tipo-borda', vetBorda[1]);
     novaTabela.style.setProperty('--tamanho-borda', vetBorda[0]);
 
-    let posRowSpan = 0;
-    let ifRowSpan = false;
-    let naoFacaSpan = true;
+
+    //matriz para controlar as posições do rowspan
+    let matrizRowspan = [];
+    let vetRowspan = [];
 
     for(let x=0;x<linhas;x++){
         let tr=document.createElement("tr");
         
         for(let y=0;y<colunas;y++){
-
-            if(posRowSpan > x && ifRowSpan && naoFacaSpan){
-                y++;
-                ifRowSpan = false;
-                
-            }
 
             let td=document.createElement("td");
             let span=1;
@@ -52,22 +47,34 @@ for(let i=0;i<tabela.length;i++){
                 y +=span-1;
             }
 
-            else if(span>1 && tipo == "linha"){
+            else if(span > 1 && tipo == "linha"){
                 td.setAttribute("rowspan", span);
-                posRowSpan = x + span;
-                ifRowSpan = true;
-                naoFacaSpan = false;
+
+                for(let c = 1; c < span ; c++){
+                    vetRowspan = [x + c, y];
+                    matrizRowspan.push(vetRowspan);
+                }
+                
+                console.log(matrizRowspan)
+            }
+            let pular = false;
+
+            for(let z = 0; z < matrizRowspan.length; z++){
+                if(matrizRowspan[z][0] == x && matrizRowspan[z][1] == y){
+                    pular = true;
+                    break
+                }
+
             }
             
-            
-            tr.appendChild(td);
+            if(!pular){
+                tr.appendChild(td);
+            }
+           
+           
         }
-        naoFacaSpan = true;
         novaTabela.appendChild(tr);
     }
     tab.appendChild(novaTabela);
 
 }
-
-
-
